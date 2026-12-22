@@ -1,0 +1,200 @@
+[![智石科技 · 西安奥体中心室内外导航](docs/readme/cover.webp)](https://brtbeacon.cn/)
+
+# 会展室内地图、展位查询与展馆导航 · BRT
+
+简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/BRTMap/indoor-map-examples)　·　[智石科技官网](https://brtbeacon.cn/)
+
+**从会场入口到展位，观众可以用手机，也可以用导引屏。** 这个 Vue 3 展馆导航示例支持在室内地图上查找展厅、展位和公共设施，适合展会、会展中心和大型展馆。
+
+[重庆智石网络科技有限公司](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧展馆方案](https://brtbeacon.cn/next/solution/exhibition)。
+
+## 手机端和横屏导引屏各适合什么场景？
+
+观众可以在[手机端](mobile/src/views/home/Index.vue)搜索展位，边走边看路线。在会场入口，[横屏导引屏](kiosk/src/views/home/Index.vue)提供地图、餐饮和服务三个入口。点击餐饮或服务可直接查看对应关键词的搜索结果，再选择地点进入地图。
+
+## 线上体验
+
+<p align="center">
+  <strong>会展导览 · 移动端应用</strong><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/mobile/index.html"><img src="docs/readme/qr/exhibition-indoor-map-mobile.png" width="212" alt="会展手机导览体验二维码"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/mobile/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/mobile/index.html</a>
+</p>
+
+<p align="center">
+  <strong>会展横屏导引屏</strong><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/kiosk/index.html"><img src="docs/readme/qr/exhibition-indoor-map-kiosk.png" width="212" alt="会展横屏导引屏体验二维码"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/kiosk/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/kiosk/index.html</a>
+</p>
+
+## 源码入口
+
+| 源码入口 | 阅读重点 |
+| --- | --- |
+| [mobile/src/views/home/Index.vue](mobile/src/views/home/Index.vue) | 查看手机首页的展位、展厅与设施搜索入口。 |
+| [mobile/src/modules/search/Index.vue](mobile/src/modules/search/Index.vue) | 跟踪关键词查询和搜索结果选择。 |
+| [kiosk/src/views/search/Index.vue](kiosk/src/views/search/Index.vue) | 查看餐饮和服务的关键词搜索、分页与地点选择。 |
+| [kiosk/src/views/map/components/navi-module/Index.vue](kiosk/src/views/map/components/navi-module/Index.vue) | 查看大屏路线展示及同步二维码的生成逻辑。 |
+
+## 所需支持
+
+接入自己的场馆时，登录[智石开放平台](https://open.brtmap.com)，在「建筑与地图 → 建筑管理」获取目标建筑的 `buildingID` 和对应的有效 `token`。
+
+| 开发文档 | 接入说明 |
+| --- | --- |
+| [BRTMap · 室内地图](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | 加载地图 SDK 的脚本和样式，准备有明确宽高的地图容器，再用 `brtmap.Map` 初始化地图。 |
+| [BRTLoc · 室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | 手机端使用实时定位时，创建 `brtloc.Location`，监听 `location` 获取位置、`compass` 获取朝向。微信小程序、支付宝小程序和原生 App 的 H5 接入方式见文档。 |
+
+展位编号需关联到展厅地图上的具体位置。横屏端使用导引屏的安装楼层和坐标作为固定起点。横屏上的地点及路线二维码会打开会展移动端，并传递目的地和路线起点。更换部署地址时，可在 [横屏配置](kiosk/src/config.js) 中修改 `mobileMapUrl`。
+
+## 本地运行
+
+使用 Node.js 22 和 npm。选择一个工程，在仓库根目录执行对应命令。
+
+### [手机端](mobile/)
+
+```sh
+cd mobile
+npm ci
+npm run dev
+```
+
+### [横屏导引屏](kiosk/)
+
+```sh
+cd kiosk
+npm ci
+npm run dev -- --port 5174
+```
+
+在工程目录执行 `npm run build` 生成 `dist/`，运行 `npm run preview` 预览构建结果。
+
+## 相关应用示例
+
+| 选择示例 | 适合解决的问题 |
+| --- | --- |
+| [医院科室导航](https://github.com/BRTMap/hospital-indoor-navigation) | 从科室目录筛选楼层并定位到诊区 |
+
+## 商务联系方式
+
+如需室内地图制作、定位设备选型或项目接入支持，请联系智石科技。
+
+- **客服热线**　4000-999-023（周一至周五 9:00–18:00，北京时间）
+- **商务邮箱**　[jackray@brtbeacon.com](mailto:jackray@brtbeacon.com)
+- **企业微信**　扫描下方二维码，或访问[智石科技商务咨询页面](https://brtbeacon.cn/next/business)。
+
+<a href="https://brtbeacon.cn/next/business"><img src="docs/readme/wecom.png" width="168" alt="智石科技企业微信客服"></a>
+
+## 合作品牌
+
+<table>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-01.png" width="72" alt="华润"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-02.jpg" width="110" alt="银泰百货"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-03.jpg" width="110" alt="万达广场"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-04.jpg" width="76" alt="奥特莱斯"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-05.jpg" width="106" alt="华侨城"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-06.jpg" width="110" alt="广州国际医药港"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/onepark.png" width="110" alt="湾悦城"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-08.jpg" width="96" alt="大悦城"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-09.jpg" width="110" alt="万科"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-10.jpg" width="88" alt="海雅缤纷城"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-11.jpg" width="110" alt="万象天地"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-12.png" width="53" alt="壹方城"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-13.jpg" width="103" alt="立秀宝"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-14.jpg" width="107" alt="九方"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-15.jpg" width="54" alt="华南城"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-16.jpg" width="110" alt="德汇"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-17.jpg" width="70" alt="建发集团"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-18.jpg" width="95" alt="V city"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-19.jpg" width="72" alt="杭州大厦501"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-20.jpg" width="110" alt="家汇生活广场"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-21.png" width="91" alt="义乌小商品城"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-22.jpg" width="91" alt="新鸿基地产"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-23.png" width="110" alt="华润时代广场"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-24.png" width="91" alt="广铁集团"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/shanghai-metro.png" width="91" alt="上海地铁"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-26.png" width="93" alt="海口美兰国际机场"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-27.png" width="58" alt="青岛胶东国际机场"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-28.png" width="91" alt="长沙黄花国际机场"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/shenzhen-metro.png" width="110" alt="深圳地铁"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-30.png" width="91" alt="铁科院"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-31.png" width="109" alt="成都铁路局"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/nanning-airport.png" width="110" alt="南宁吴圩国际机场"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-33.jpg" width="110" alt="武汉铁路局"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-34.png" width="110" alt="金科智汇谷"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-35.jpg" width="91" alt="新加坡樟宜机场"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-36.png" width="110" alt="天安云谷"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/xian-olympic.png" width="110" alt="西安奥体中心"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-38.png" width="110" alt="烟台八角湾国际会展中心"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-39.png" width="110" alt="国际橡塑展"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/shenzhen-world.png" width="110" alt="深圳国际会展中心"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-41.png" width="110" alt="成都市文化馆"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-42.png" width="110" alt="南国书香节"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-43.png" width="110" alt="锦州市中心医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-44.png" width="110" alt="绵阳市中心医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-45.png" width="110" alt="兰州大学第一医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-46.png" width="110" alt="湖南省肿瘤医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/jinan-hospital.png" width="110" alt="济南市中心医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-48.png" width="110" alt="苍南县人民医院"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-49.png" width="110" alt="上海杨浦区市东医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-50.png" width="110" alt="海宁市中医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-51.png" width="110" alt="浙江省天台县人民医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-52.png" width="110" alt="榆林康复医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-53.png" width="110" alt="浙江省舟山医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-54.png" width="110" alt="上海杨浦区中医医院"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-55.png" width="110" alt="东胜区人民医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-56.png" width="110" alt="安徽省第二人民医院"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-57.png" width="110" alt="医数通"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-58.jpg" width="91" alt="心智医联"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-59.png" width="102" alt="香港城市大学"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-60.png" width="76" alt="香港理工大学"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/tongji.png" width="110" alt="同济大学"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-62.png" width="110" alt="无限极"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-63.png" width="110" alt="科拓停车"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-64.png" width="93" alt="海康威视"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-65.png" width="91" alt="慧聪网"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-66.png" width="91" alt="雷士照明"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-67.png" width="110" alt="艾科智泊"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-68.png" width="110" alt="富士智能"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-69.png" width="91" alt="格力"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-70.png" width="96" alt="博思高"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-71.png" width="91" alt="大华"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-72.png" width="91" alt="普华永道"></td>
+  </tr>
+  <tr>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-73.png" width="91" alt="立方"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-74.jpg" width="91" alt="华为"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/baidu.png" width="80" alt="百度"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/china-telecom.png" width="110" alt="中国电信"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/brand-77.png" width="110" alt="中国联通"></td>
+    <td align="center" valign="middle" width="16%"><img src="docs/readme/partners/alibaba.png" width="91" alt="阿里巴巴"></td>
+  </tr>
+</table>
+
+[智石科技官网 · 合作品牌](https://brtbeacon.cn/next/about#partners)
+
+## 使用与授权
+
+本示例依赖 BRT 服务。复用或分发前，请确认源码、SDK、地图和图片的授权范围。各品牌标识归其权利人所有。

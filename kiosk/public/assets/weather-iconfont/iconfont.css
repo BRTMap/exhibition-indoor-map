@@ -1,0 +1,59 @@
+@font-face {
+  font-family: "nwpfont"; /* Project id 1022342 */
+  src: url('iconfont.woff2?t=1780999111853') format('woff2'),
+       url('iconfont.woff?t=1780999111853') format('woff'),
+       url('iconfont.ttf?t=1780999111853') format('truetype');
+}
+
+.nwpfont {
+  font-family: "nwpfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.nwp-duoyun:before {
+  content: "\e6f3";
+}
+
+.nwp-leidian:before {
+  content: "\e6f4";
+}
+
+.nwp-qing:before {
+  content: "\e6f5";
+}
+
+.nwp-xiaoxue:before {
+  content: "\e6f6";
+}
+
+.nwp-xiaoyu:before {
+  content: "\e6f7";
+}
+
+.nwp-yin:before {
+  content: "\e6f8";
+}
+
+.nwp-zhongyu:before {
+  content: "\e6fd";
+}
+
+.nwp-qita:before {
+  content: "\e6fe";
+}
+
+.nwp-bingbao:before {
+  content: "\e706";
+}
+
+.nwp-wu:before {
+  content: "\e709";
+}
+
+.nwp-yuxue:before {
+  content: "\e70a";
+}
+

@@ -1,0 +1,56 @@
+:root {
+  .color-steps(@key, @color) {
+    @r: red(@color);
+    @g: green(@color);
+    @b: blue(@color);
+
+    --brt-@{key}: @color;
+    --brt-@{key}-rgb: ~"@{r}, @{g}, @{b}";
+    --brt-@{key}-100: lighten(@color, 40%);
+    --brt-@{key}-200: lighten(@color, 30%);
+    --brt-@{key}-300: lighten(@color, 20%);
+    --brt-@{key}-400: lighten(@color, 10%);
+    --brt-@{key}-500: @color;
+    --brt-@{key}-600: darken(@color, 10%);
+    --brt-@{key}-700: darken(@color, 20%);
+    --brt-@{key}-800: darken(@color, 30%);
+    --brt-@{key}-900: darken(@color, 40%);
+  }
+
+  .color-steps(primary, #3c4188);
+  .color-steps(success, #19be6b);
+  .color-steps(warning, #f7923a);
+  .color-steps(error, #e71d33);
+  .color-steps(neutral, #8c8c8c);
+
+  --brt-font-family: "PingFang SC", "Helvetica Neue", Helvetica, "Hiragino Sans GB", Arial, sans-serif;
+  --brt-font-size: 14px;
+  --brt-radius-size: 8px;
+  --brt-spacing-size: 12px;
+  --brt-card-radius: var(--brt-radius-size);
+  --brt-modal-radius: var(--brt-radius-size);
+  --brt-button-size: 40px;
+  --brt-button-radius: 8px;
+  --brt-input-size: 40px;
+  --brt-input-radius: 8px;
+
+  --brt-screen-width: 1920px;
+  --brt-screen-height: 1080px;
+  --brt-screen-header-height: 78px;
+  --brt-screen-footer-height: 126px;
+  --brt-screen-text: #262626;
+  --brt-screen-text-subtle: #8c8c8c;
+  --brt-screen-inverse: #ffffff;
+  --brt-screen-page-bg: #f2f2f4;
+  --brt-screen-border: #d9d9d9;
+  --brt-screen-theme: #3c4188;
+  --brt-screen-theme-rgb: var(--brt-primary-rgb);
+  --brt-screen-theme-light: #7b83bd;
+  --brt-screen-nav-border: #cfd2e8;
+  --brt-screen-nav-bg-end: #ececec;
+  --brt-screen-shadow: 0 0 12px rgba(0, 0, 0, 0.12);
+  --brt-screen-footer-shadow: 0 -4px 6px rgba(0, 0, 0, 0.08);
+  --brt-screen-nav-shadow: 0 4px 9px rgba(0, 0, 0, 0.2);
+  --brt-screen-icon-glow: 0 0 10px #849ce2;
+  --brt-screen-gradient-button: linear-gradient(180deg, var(--brt-screen-theme-light) 0%, var(--brt-screen-theme) 100%);
+}
