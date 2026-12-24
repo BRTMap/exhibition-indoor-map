@@ -73,6 +73,7 @@ npm run dev -- --port 5174
 | 选择示例 | 适合解决的问题 |
 | --- | --- |
 | [医院科室导航](https://github.com/BRTMap/hospital-indoor-navigation) | 从科室目录筛选楼层并定位到诊区 |
+| [商场导航与品牌导购](https://github.com/BRTMap/mall-indoor-map) | 从展位查找延伸到品牌导购，按楼栋和楼层区分同名门店 |
 
 ## 商务联系方式
 

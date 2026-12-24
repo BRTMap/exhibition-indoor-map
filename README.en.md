@@ -73,6 +73,7 @@ Run `npm run build` in the app directory to generate `dist/` and `npm run previe
 | Example | What you can learn |
 | --- | --- |
 | [Hospital wayfinding](https://github.com/BRTMap/hospital-indoor-navigation) | Filter departments by floor and open a clinic on the map |
+| [Shopping mall navigation and store directory](https://github.com/BRTMap/mall-indoor-map) | Compare booth search with store search and distinguish branches of the same brand by building and floor |
 
 ## Business enquiries
 
