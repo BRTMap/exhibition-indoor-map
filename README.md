@@ -6,7 +6,7 @@
 
 **从会场入口到展位，观众可以用手机，也可以用导引屏。** 这个 Vue 3 展馆导航示例支持在室内地图上查找展厅、展位和公共设施，适合展会、会展中心和大型展馆。
 
-[重庆智石网络科技有限公司](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧展馆方案](https://brtbeacon.cn/next/solution/exhibition)。
+[智石科技](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧展馆方案](https://brtbeacon.cn/next/solution/exhibition)。
 
 ## 手机端和横屏导引屏各适合什么场景？
 
