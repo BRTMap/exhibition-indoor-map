@@ -73,15 +73,11 @@ Run `npm run build` in the app directory to generate `dist/` and `npm run previe
 | [Hospital wayfinding](https://github.com/BRTMap/hospital-indoor-navigation) | Filter departments by floor and open a clinic on the map |
 | [Shopping mall navigation and store directory](https://github.com/BRTMap/mall-indoor-map) | Compare booth search with store search and distinguish branches of the same brand by building and floor |
 
-## Business enquiries
+## Contact
 
-Contact BRT for indoor mapping, positioning hardware or help integrating your venue.
+For indoor mapping, multi-floor routing or on-site positioning, email [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20-%20Indoor%20Mapping%20Inquiry) or scan the QR code below to add us on WeChat. In your friend request, include **BRTMap + project type**, for example, “BRTMap exhibition guide”.
 
-- **Service hotline**　4000-999-023 (Monday to Friday, 09:00–18:00, China Standard Time)
-- **Business email**　[jackray@brtbeacon.com](mailto:jackray@brtbeacon.com)
-- **WeCom**　Scan the code below or visit the [BRT contact page](https://brtbeacon.cn/next/business).
-
-<a href="https://brtbeacon.cn/next/business"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/wecom.png" width="168" alt="BRT customer service on WeCom"></a>
+<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Scan to add us on WeChat" width="240" />
 
 ## Partners
 
