@@ -71,7 +71,7 @@ export function useBrandList() {
     floors.value = [];
     if (!projectId || !buildingId) return;
     try {
-      const res = await getHotSelected(projectId, buildingId, classifyKey, { brandList: true });
+      const res = await getHotSelected(projectId, buildingId, classifyKey);
       if (version !== filtersVersion) return;
       if (res?.code !== 0 || !res.result) throw new Error('Invalid brand filters');
       categories.value = Array.isArray(res.result.RECOMMENDS) ? res.result.RECOMMENDS : [];

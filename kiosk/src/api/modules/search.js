@@ -5,7 +5,6 @@ export function searchPois(projectId = "", data = {}) {
   return request({
     url: `/map-nav/es/projects/${projectId}/pois:search`,
     method: 'post',
-    livePoiSearch: data.key === '餐饮' || data.key === '服务',
     data
   })
 }

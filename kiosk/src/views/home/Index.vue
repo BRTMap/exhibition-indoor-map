@@ -10,7 +10,7 @@
         >
 
         <div class="home-title">
-          <span v-for="(line, idx) in [appStore.project?.name, appStore.project?.nameEn]"
+          <span v-for="(line, idx) in [appStore.project?.building?.name, appStore.project?.nameEn]"
             :key="idx" :class="{ 'home-title__english': idx === 1 }">{{ line }}</span>
         </div>
       </section>

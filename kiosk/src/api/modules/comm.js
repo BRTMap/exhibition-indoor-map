@@ -1,5 +1,6 @@
 import request from '@/api/request';
-export { getProject } from '../snapshot';
+import { getProject } from '../snapshot';
+export { getProject };
 
 // 产品信息
 export function getProduct(productId = "") {
@@ -34,14 +35,22 @@ export function getScreenInfo(productId = "", id = "") {
   return request(`/guide-screen/h5-template/product/${productId}/guide-screen/${id}`)
 }
 // 地图配置
-export function getMapConfig(productId = "", mode = "") {
-  return request(`/guide-screen/h5-template/product/${productId}/map-config/${mode}`)
+export async function getMapConfig(productId = "", mode = "") {
+  const response = await request(`/guide-screen/h5-template/product/${productId}/map-config/${mode}`);
+  const { building } = (await getProject()).result;
+  const map = response?.result;
+  if (map && !building.floors.some(f => f.floorId === map.initFloorId)) {
+    map.initFloorId = building.initFloorId;
+    map.floorInitZoom = [];
+  }
+  return response;
 }
 // 室外配置
 export function getOutdoorConfig(productId = "", mode = "") {
   return request(`/guide-screen/h5-template/product/${productId}/domain-config/${mode}/config`)
 }
 // 获取建筑楼层
-export function getBuildingFloors(productId = "") {
-  return request(`/guide-screen/h5-template/product/${productId}/building/floors`)
+export async function getBuildingFloors() {
+  const { result } = await getProject();
+  return { code: 0, result: result.building.floors };
 }

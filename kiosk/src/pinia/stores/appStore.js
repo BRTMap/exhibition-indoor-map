@@ -173,6 +173,13 @@ export const useAppStore = defineStore('app', () => {
       setGlobalException('product-closed', product.value);
       return;
     }
+    const { building } = project.value;
+    if (building && product.value.buildingId !== building.id) {
+      // 保留产品权限与功能设置，隔离原场馆的地图和位置数据。
+      product.value = { ...product.value, buildingId: building.id, buildingName: building.name,
+        buildingToken: building.token, detachedBuilding: true };
+      project.value = { ...project.value, functions: project.value.functions?.filter(item => item.code !== 'find-car') };
+    }
     // 状态  到期时间  项目ID
     const { state: productState, expireTime } = product.value;
     // 产品已关闭
@@ -189,6 +196,10 @@ export const useAppStore = defineStore('app', () => {
     //
     // 系统设置 ***************************************************************
     system.value = (await getSystemConfig(productId.value))?.result;
+    if (product.value.detachedBuilding && system.value) {
+      system.value = { ...system.value, systemName: building.name, systemNameEn: building.nameEn,
+        systemLogo: '', weatherLng: null, weatherLat: null, mobileQrcode: '' };
+    }
     if (system.value) writeLocalValue(loadingLogoStorageKey, loadingLogo.value);
     //
     const standbyProductId = productId.value;
@@ -211,7 +222,10 @@ export const useAppStore = defineStore('app', () => {
     standbyConfig.value = standbyConfigRes.status === 'fulfilled' ? standbyConfigRes.value?.result : null;
     traverConfig.value = traverConfigRes.status === 'fulfilled' ? traverConfigRes.value?.result : null;
     // 机器屏位置信息 ***************************************************************
-    if (baseScreenId.value) screenInfo.value = (await getScreenInfo(productId.value, baseScreenId.value))?.result;
+    screenInfo.value = null;
+    if (baseScreenId.value && !product.value.detachedBuilding) {
+      screenInfo.value = (await getScreenInfo(productId.value, baseScreenId.value))?.result;
+    }
   };
   //
   return {

@@ -59,7 +59,6 @@ import { useAppStore } from "@/pinia";
 import HomeSearch from "./components/HomeSearch.vue";
 import mapIcon from "./assets/map.png";
 import foodIcon from "./assets/food.png";
-import carIcon from "./assets/find-car.png";
 import parkingIcon from "./assets/find-parking.png";
 import emergencyIcon from "./assets/emergency.png";
 
@@ -69,6 +68,7 @@ const copy = {
   search: { zh: "查找展位、展厅、公共设施", en: "Find booths, halls and facilities" },
   emergencyTitle: { zh: "应急疏散点", en: "Emergency exits" },
   close: { zh: "关闭", en: "Close" },
+  empty: { zh: "当前展馆暂无已配置的疏散点", en: "No emergency exits have been configured for this venue." },
   loading: { zh: "正在加载应急疏散点…", en: "Loading emergency exits…" },
   error: { zh: "暂时无法加载应急疏散点，请稍后重试。", en: "Could not load emergency exits. Please try again later." },
 };
@@ -98,13 +98,13 @@ function openSearch(text = "") {
 }
 
 const foodLabel = { zh: "餐饮", en: "Food & Beverages" };
-const menu = [
+const menu = computed(() => [
   { key: "map", label: { zh: "地图", en: "Map" }, icon: mapIcon, open: () => router.push("/map") },
   { key: "food", label: foodLabel, icon: foodIcon, open: () => openSearch(t(foodLabel)) },
-  { key: "car", label: { zh: "寻车", en: "Find Car" }, icon: carIcon, open: () => router.push("/find-car") },
   { key: "parking", label: { zh: "找车位", en: "Find Parking" }, icon: parkingIcon, open: () => router.push("/empty-parking-nav") },
   { key: "emergency", label: { zh: "应急", en: "Emergency" }, icon: emergencyIcon, open: openEmergency },
-];
+].filter(item => item.key !== 'parking' ||
+  appStore.project?.functions?.some(fn => fn.code === 'find-car')));
 
 async function openEmergency() {
   if (emergencyDialog.value.open) return;
@@ -125,7 +125,7 @@ async function openEmergency() {
     if (response?.code !== 0) throw new Error("Emergency exit request failed");
     escapePoints.value = (response.result ?? []).filter((point) => point?.POI_ID);
     emergencyStatus.value = "";
-    if (!escapePoints.value.length) emergencyDialog.value?.close();
+    if (!escapePoints.value.length) emergencyStatus.value = "empty";
   } catch {
     if (request === emergencyRequest) emergencyStatus.value = "error";
   }
@@ -224,7 +224,7 @@ onDeactivated(closeEmergency);
 .menu-grid {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(23%, 1fr));
   gap: 19px 0;
   margin: 21px -3px 0;
 

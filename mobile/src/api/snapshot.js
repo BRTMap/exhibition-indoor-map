@@ -25,15 +25,25 @@ function matches(item, query) {
   if (query.regionId && String(item.REGION_ID) !== String(query.regionId)) return false;
   if (query.topRegionName && item.REGION_NAME !== query.topRegionName) return false;
   const term = normalize(query.key || query.keyword || query.keyWord);
+  if (term === '餐饮' || term === 'food & beverages') return item.CATEGORY_ID.startsWith('01');
+  if (term === '服务' || term === 'service') return item.CATEGORY_ID === '100112' || item.CATEGORY_ID.startsWith('16');
   return !term || [item.NAME, item.NAME_EN, item.ROOM_NUM, item.CATEGORY_NAME, item.CATEGORY_EN,
     item.REGION_NAME, item.POI_ID, item.PINYIN_INITIALS].some(x => normalize(x).includes(term));
 }
 
 async function search(path, query) {
-  const data = await read('places');
+  const [{ result: { building, id } }, data] = await Promise.all([read('project'), read('places')]);
+  if (data.all.some(p => p.BUILDING_ID !== building.id)) throw missing(path);
   const hot = !path.endsWith('pois:search');
-  const key = String(query.uniqueKey ?? '') + ':' + (query.categoryId || '');
-  let list = hot ? data[key] : data.all;
+  let list = data.all;
+  if (hot) {
+    const filters = (await read('responses'))[`/map-poi/${id}/${building.id}/public/hot/selected/${query.uniqueKey}`];
+    if (!filters) throw missing(path);
+    const categories = filters.result.RECOMMENDS
+      .filter(item => !query.categoryId || String(item.ID) === String(query.categoryId))
+      .map(item => item.CATEGORY_ID);
+    list = list.filter(p => categories.includes(p.CATEGORY_ID));
+  }
   if (!hot && query.sort && data.sorted) list = data.sorted;
   if (query.groupV2Ids?.length) {
     const ids = new Set(query.groupV2Ids.flatMap(id => (data['home:' + id] || []).map(p => p.POI_ID)));
@@ -43,7 +53,6 @@ async function search(path, query) {
     const ids = new Set(data['letter:' + query.pinyinInitials].map(p => p.POI_ID));
     list = list.filter(p => ids.has(p.POI_ID));
   }
-  if (!list) throw missing(path + ' ' + key);
   const rows = list.filter(p => matches(p, query));
   const size = Math.max(1, Number(query.pageSize) || 20);
   const page = Number(query.pageNo) || (hot ? 1 : 0);
@@ -66,6 +75,10 @@ async function resolve(config) {
   for (const [key, value] of Object.entries(config.params || {})) {
     if (value != null) url.searchParams.set(key, value);
   }
+  const { result: project } = await read('project');
+  if (path.startsWith('/map-poi/') && !path.startsWith(`/map-poi/${project.id}/${project.building.id}/`)) {
+    throw missing(path);
+  }
   const data = await read('responses');
   const exact = data[path + url.search];
   if (exact !== undefined) return exact;
@@ -75,7 +88,7 @@ async function resolve(config) {
   }
   if (path.includes('/search/poi/')) {
     const id = decodeURIComponent(path.split('/').pop());
-    const result = (await read('places')).all?.find(p => String(p.POI_ID) === id);
+    const result = (await read('places')).all?.find(p => p.BUILDING_ID === project.building.id && String(p.POI_ID) === id);
     return { code: 0, result: result ?? null };
   }
   if (path.includes('/resource/editor/')) throw Object.assign(new Error('本地快照未包含该可选地图资源'), { code: 'NO_LOCAL_RESOURCE' });
@@ -89,27 +102,19 @@ const productPath = /^\/(?:c-client\/(?:h5-template|v5)\/product|guide-screen\/(
 export function snapshotAdapter(networkAdapter) {
   return async config => {
     const match = productPath.exec(config.url);
-    if (match || config.brandList) {
+    if (match) {
       const { productApiOrigin, result } = await read('project');
-      if (match) {
-        const id = decodeURIComponent(match[1]);
-        const products = [...(result?.applications ?? []), ...(result?.functions ?? [])];
-        if (!id || !products.some(item => item.id != null && String(item.id) === id)) {
-          throw new Error('产品 ID 与当前项目不匹配');
-        }
-      } else {
-        const base = `/map-poi/${result.id}/${result.building.id}/public/hot/`;
-        const filters = config.method === 'get' && config.url === base + 'selected/brand';
-        const list = config.method === 'post' && config.url === base + 'v2/search/poi';
-        if (!filters && !list) throw new Error('品牌接口与当前项目不匹配');
+      const id = decodeURIComponent(match[1]);
+      const products = [...(result?.applications ?? []), ...(result?.functions ?? [])];
+      if (!id || !products.some(item => item.id != null && String(item.id) === id)) {
+        throw new Error('产品 ID 与当前项目不匹配');
       }
       const origin = new URL(productApiOrigin);
       if (origin.protocol !== 'https:' || origin.origin !== productApiOrigin) {
         throw new Error('请在 project.json 配置有效的 HTTPS 产品接口地址');
       }
       const request = { ...config, baseURL: origin.origin };
-      // The brand list POST is a read-only query.
-      const canRetry = config.brandList || (config.method === 'get' &&
+      const canRetry = (config.method === 'get' &&
         !config.url.includes('/find-car/') && !config.url.includes('/played-report'));
       if (!canRetry) return networkAdapter(request);
       if (!request.timeout) request.timeout = 15000;

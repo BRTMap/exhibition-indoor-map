@@ -93,8 +93,7 @@ const { project, projectId, screenInfo } = storeToRefs(appStore);
 
 const activeCategory = ref(readRouteValue(route.query.category));
 const activeRegion = ref('all');
-import site from '@/site';
-const regions = site.regions ?? [];
+const regions = computed(() => project.value?.building?.regions ?? []);
 const rawCategories = shallowRef([]);
 const rawResults = shallowRef([]);
 const loading = ref(false);
@@ -454,7 +453,7 @@ async function selectRegion(item) {
 
   const focusRegion = () => map.easeTo?.(item.view);
   const buildingID = activeBuildingId.value;
-  const floorPayload = buildingID ? { buildingID, floor: 1 } : 1;
+  const floorPayload = buildingID ? { buildingID, floor: item.floor } : item.floor;
   let focused = false;
   const done = () => {
     if (focused) return;

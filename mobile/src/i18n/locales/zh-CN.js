@@ -60,7 +60,7 @@ export default {
 	//
 	home: {
 		title: "Home",
-		searchPlaceholder: "查找店铺 / 车位号 / 公共设施",
+		searchPlaceholder: "查找展位、展厅、公共设施",
 		functions: "常用功能",
 		facilities: "服务设施",
 		mapNavigation: "地图导航",

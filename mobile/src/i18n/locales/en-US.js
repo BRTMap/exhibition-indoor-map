@@ -60,7 +60,7 @@ export default {
 	//
 	home: {
 		title: "Home",
-		searchPlaceholder: "Search shops / parking spaces / public facilities",
+		searchPlaceholder: "Find booths, halls and facilities",
 		functions: "Common Functions",
 		facilities: "Service Facilities",
 		mapNavigation: "Map Navigation",
