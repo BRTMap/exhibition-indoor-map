@@ -14,14 +14,14 @@
 
 <p align="center">
   <strong>会展导览 · 移动端应用</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile.png" width="212" alt="会展手机导览体验二维码"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/mobile/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/mobile/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile-brtmap.png" width="212" alt="会展手机导览体验二维码"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html</a>
 </p>
 
 <p align="center">
   <strong>会展横屏导引屏</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/kiosk/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk.png" width="212" alt="会展横屏导引屏体验二维码"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/kiosk/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/kiosk/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk-brtmap.png" width="212" alt="会展横屏导引屏体验二维码"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html</a>
 </p>
 
 ## 源码入口

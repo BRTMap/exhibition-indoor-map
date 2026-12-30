@@ -4,6 +4,7 @@ const rootURL = "https://brtmap.com";
 window.__BrtGlobalConfig__ = {
   // Service URL
   serviceURL: "./local-data",
+  mobileMapUrl: `${rootURL}/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html`,
   // files URL
   filesURL: "//files.brtmap.com",
   // language

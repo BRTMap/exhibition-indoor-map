@@ -14,14 +14,14 @@ The [mobile guide](mobile/src/views/home/Index.vue) lets visitors look up a boot
 
 <p align="center">
   <strong>Exhibition guide · Mobile web app</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile.png" width="212" alt="Scan to open Mobile exhibition guide"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/mobile/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/mobile/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile-brtmap.png" width="212" alt="Scan to open Mobile exhibition guide"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html</a>
 </p>
 
 <p align="center">
   <strong>Exhibition kiosk</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/kiosk/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk.png" width="212" alt="Scan to open Exhibition kiosk"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/kiosk/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/exhibition-indoor-map/kiosk/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk-brtmap.png" width="212" alt="Scan to open Exhibition kiosk"></a><br>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html</a>
 </p>
 
 ## Source guide
