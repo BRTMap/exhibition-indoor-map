@@ -12,3 +12,7 @@ npm run dev
 ```
 
 Run `npm run build` to generate `dist/`. See the [home page](src/views/home/Index.vue) and [configuration](src/config.js).
+
+## Usage and licensing
+
+The original sample code in this app is licensed under the [Apache License 2.0](../LICENSE). SDKs, map data, online services and assets have separate terms. See the [repository licensing notes](../README.en.md#usage-and-licensing) and [NOTICE](../NOTICE).

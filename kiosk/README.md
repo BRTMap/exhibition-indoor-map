@@ -84,3 +84,7 @@ src/
   utils/        工具函数
   views/        页面
 ```
+
+## 使用与授权
+
+本应用的原创示例源码采用 [Apache License 2.0](../LICENSE)。SDK、地图数据、在线服务及素材等另有授权条款。详见[仓库授权说明](../README.md#使用与授权)和 [NOTICE](../NOTICE)。

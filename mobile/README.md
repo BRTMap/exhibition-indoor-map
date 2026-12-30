@@ -12,3 +12,7 @@ npm run dev
 ```
 
 使用 `npm run build` 生成 `dist/`。可从[首页](src/views/home/Index.vue)和[运行配置](src/config.js)开始阅读。
+
+## 使用与授权
+
+本应用的原创示例源码采用 [Apache License 2.0](../LICENSE)。SDK、地图数据、在线服务及素材等另有授权条款。详见[仓库授权说明](../README.md#使用与授权)和 [NOTICE](../NOTICE)。
