@@ -523,7 +523,7 @@ onBeforeUnmount(() => {
   height: 98px;
   margin: 0;
   padding: 0 65px;
-  color: #333333;
+  color: #ffffff;
   font-size: 40px;
   font-weight: 400;
   line-height: 98px;

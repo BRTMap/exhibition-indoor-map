@@ -97,7 +97,7 @@ async function resolve(config) {
 }
 
 // Match product IDs only. Project and building IDs use different API namespaces.
-const productPath = /^\/(?:c-client\/(?:h5-template|v5)\/product|guide-screen\/(?:h5-template\/)?product|find-car\/atom\/products|infant-room\/(?:atom|consumer)\/products)\/([^/?#]*)(?:[/?#]|$)/;
+const productPath = /^\/(?:c-client\/(?:h5-template|v5)\/product|guide-screen\/(?:h5-template\/)?product|infant-room\/(?:atom|consumer)\/products)\/([^/?#]*)(?:[/?#]|$)/;
 
 export function snapshotAdapter(networkAdapter) {
   return async config => {
@@ -114,8 +114,7 @@ export function snapshotAdapter(networkAdapter) {
         throw new Error('请在 project.json 配置有效的 HTTPS 产品接口地址');
       }
       const request = { ...config, baseURL: origin.origin };
-      const canRetry = (config.method === 'get' &&
-        !config.url.includes('/find-car/') && !config.url.includes('/played-report'));
+      const canRetry = config.method === 'get' && !config.url.includes('/played-report');
       if (!canRetry) return networkAdapter(request);
       if (!request.timeout) request.timeout = 15000;
       try {

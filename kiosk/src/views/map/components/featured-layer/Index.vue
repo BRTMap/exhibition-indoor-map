@@ -1308,7 +1308,7 @@ onBeforeUnmount(() => {
   min-height: 0;
   max-height: none;
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   align-items: start;
   gap: 4px;
   padding: 8px 0 0;
@@ -1340,12 +1340,11 @@ onBeforeUnmount(() => {
 
 .featured-category__label {
   width: 100%;
-  overflow: hidden;
+  max-width: none;
   font-size: 15px;
   line-height: 20px;
   text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 @keyframes featured-results-enter {

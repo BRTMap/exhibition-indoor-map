@@ -37,6 +37,7 @@
         <img
           v-else
           class="poi-detail-cover__image"
+          :class="{ 'poi-detail-cover__image--icon': item.isIcon }"
           :src="item.src"
           :alt="name ? `${name} ${index + 1}` : ''"
         >
@@ -189,6 +190,12 @@ onBeforeUnmount(stopCarousel);
 }
 
 .poi-detail-cover__image { object-fit: cover; }
+.poi-detail-cover__image--icon {
+  object-fit: contain;
+  box-sizing: border-box;
+  padding: 140px 0;
+  background: #f5f7fa;
+}
 
 .poi-detail-cover__video {
   background: #000;

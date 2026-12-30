@@ -296,7 +296,11 @@ function normalizeMedia(source) {
   const images = readUrls(['images', 'IMAGES', 'IMAGE_LIST', 'imgList']);
   const videos = readUrls(['videos', 'VIDEOS', 'VIDEO_LIST', 'videoList']);
   if (!images.length && !videos.length) {
-    images.push(...readUrls(['COVER', 'cover', 'IMAGE', 'image', 'LOGO', 'logo', 'ICON', 'icon', 'ICON_NAME']));
+    images.push(...readUrls(['COVER', 'cover', 'IMAGE', 'image']));
+    if (!images.length) {
+      return readUrls(['LOGO', 'logo', 'ICON', 'icon', 'ICON_NAME'])
+        .map(src => ({ type: 'image', src, isIcon: true }));
+    }
   }
 
   return [

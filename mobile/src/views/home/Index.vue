@@ -59,7 +59,6 @@ import { useAppStore } from "@/pinia";
 import HomeSearch from "./components/HomeSearch.vue";
 import mapIcon from "./assets/map.png";
 import foodIcon from "./assets/food.png";
-import parkingIcon from "./assets/find-parking.png";
 import emergencyIcon from "./assets/emergency.png";
 
 const copy = {
@@ -98,13 +97,11 @@ function openSearch(text = "") {
 }
 
 const foodLabel = { zh: "餐饮", en: "Food & Beverages" };
-const menu = computed(() => [
+const menu = [
   { key: "map", label: { zh: "地图", en: "Map" }, icon: mapIcon, open: () => router.push("/map") },
   { key: "food", label: foodLabel, icon: foodIcon, open: () => openSearch(t(foodLabel)) },
-  { key: "parking", label: { zh: "找车位", en: "Find Parking" }, icon: parkingIcon, open: () => router.push("/empty-parking-nav") },
   { key: "emergency", label: { zh: "应急", en: "Emergency" }, icon: emergencyIcon, open: openEmergency },
-].filter(item => item.key !== 'parking' ||
-  appStore.project?.functions?.some(fn => fn.code === 'find-car')));
+];
 
 async function openEmergency() {
   if (emergencyDialog.value.open) return;
