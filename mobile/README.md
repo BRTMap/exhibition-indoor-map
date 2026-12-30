@@ -2,7 +2,11 @@
 
 [English](README.en.md) · [会展示例](../README.md) · [返回主仓库](https://github.com/BRTMap/indoor-map-examples)
 
-搜索展位、展厅或公共设施，在地图上查看位置并规划路线。
+[打开在线体验](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html) · [准备授权数据](../README.md#setup)
+
+搜索展位、展厅或出入口，试搜「1号馆」并查看所在楼层。
+
+本地运行前，请在当前应用下配置 `public/local-data/`。
 
 使用 Node.js 22 和 npm，在当前目录执行以下命令。
 

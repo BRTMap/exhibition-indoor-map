@@ -1,48 +1,44 @@
-# Exhibition maps, booth search and indoor wayfinding.智石科技(BRT)
+# Exhibition maps and booth search on mobile and kiosks
 
-[简体中文](README.md) · English　/　Main repository · [Indoor maps and navigation](https://github.com/BRTMap/indoor-map-examples)　·　[Official website](https://brtbeacon.cn/)
+[简体中文](README.md) · [All demos](https://github.com/BRTMap/indoor-map-examples/blob/main/README.en.md#demos) · [Integration](#setup) · [Contact](mailto:cloud@brtbeacon.com?subject=BRTMap%20Exhibition)
 
-**Visitors can find their booth on a phone or at an entrance kiosk.** This Vue 3 exhibition navigation example puts halls, booths and public amenities on an indoor map for trade shows and convention centres.
+Visitors can find booths on their phones or plan a route on an entrance kiosk and scan a QR code to take it with them. This repository contains both apps.
 
-[智石科技 (BRT)](https://brtbeacon.cn/next/about) develops indoor mapping, positioning and navigation tools. Explore [BRT exhibition wayfinding](https://brtbeacon.cn/next/solution/exhibition).
+**[Try Exhibition guide](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html) · [Try the landscape kiosk](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html)** · [Exhibition solutions](https://brtbeacon.cn/next/solution/exhibition)
 
-## When should visitors use the mobile guide or the kiosk?
+## Try a route
 
-The [mobile guide](mobile/src/views/home/Index.vue) lets visitors look up a booth and follow a route on the move. The [landscape kiosk](kiosk/src/views/home/Index.vue) offers Map, Food & Beverages and Service. The last two shortcuts open matching search results. Select a place to see it on the map.
+Try 1号馆 (Hall 1) or a booth number on mobile. On the kiosk, choose dining or amenities, select a place and plan a route. Scan the route QR code and check both endpoints on the phone.
 
-## Live demos
-
-<p align="center">
-  <strong>Exhibition guide · Mobile web app</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile-brtmap.png" width="212" alt="Scan to open Mobile exhibition guide"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html</a>
-</p>
+When an event changes, check booth numbers against mapped locations. The entrance kiosk provides a fixed start for visitors without live phone positioning.
 
 <p align="center">
-  <strong>Exhibition kiosk</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk-brtmap.png" width="212" alt="Scan to open Exhibition kiosk"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://raw.githubusercontent.com/BRTMap/indoor-map-examples/main/docs/demos/exhibition-mobile.jpg" alt="Exhibition guide" width="205"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile-brtmap.png" alt="Exhibition guide demo QR" width="156"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk-brtmap.png" alt="Exhibition kiosk demo QR" width="156"></a>
 </p>
 
-## Source guide
+From left to right, the mobile preview, mobile demo QR and kiosk demo QR. To transfer a route, scan the code generated inside the kiosk app.
 
-| Source | What to look for |
-| --- | --- |
-| [mobile/src/views/home/Index.vue](mobile/src/views/home/Index.vue) | Find mobile shortcuts for booths, halls and amenities. |
-| [mobile/src/modules/search/Index.vue](mobile/src/modules/search/Index.vue) | Trace keyword queries and result selection. |
-| [kiosk/src/views/search/Index.vue](kiosk/src/views/search/Index.vue) | Follow keyword searches, pagination and place selection for dining and services. |
-| [kiosk/src/views/map/components/navi-module/Index.vue](kiosk/src/views/map/components/navi-module/Index.vue) | Review kiosk routing and route-sharing QR generation. |
+<a name="setup"></a>
 
-## Integration requirements
+## Use your own venue
 
-To use your own venue, sign in to the [BRT Open Platform](https://open.brtmap.com). Under **建筑与地图 → 建筑管理** (Building Management), find the venue’s `buildingID` and its matching `token`.
+Verify your building ID and map token in the [BRT Open Platform](https://open.brtmap.com) under 建筑与地图 → 建筑管理.
 
-| Developer guide | Integration |
-| --- | --- |
-| [BRTMap · Indoor maps](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | Load the map SDK script and stylesheet, give the map container a width and height, then initialize `brtmap.Map`. |
-| [BRTLoc · Indoor positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | For live mobile positioning, create `brtloc.Location` and listen for `location` and `compass` events to update position and heading. The guide covers H5 integration with WeChat Mini Programs, Alipay Mini Programs and native apps. |
+Place the authorized files below in `public/local-data/` in each app. Git excludes these files. Installing dependencies and entering a building ID and token alone will not create them.
 
-Link booth numbers to positions in the exhibition hall. The kiosk uses its installation floor and coordinates as a fixed starting point. Kiosk QR codes open the exhibition mobile app with the selected destination and, for a route, its starting point and travel mode. Set `mobileMapUrl` in the [kiosk configuration](kiosk/src/config.js) if you host the mobile app elsewhere.
+- `project.json` supplies the project, building, app configuration and product API origin (`productApiOrigin`).
+- `places.json` lists POIs, floors and categories for the same building.
+- `responses.json` supplies local API responses. The product API and map SDK still require network access.
+
+Use `mobile/public/local-data/` and `kiosk/public/local-data/` for the two apps. Configure the kiosk floor, coordinates and screen ID. Match booth numbers to hall POIs. Change `mobileMapUrl` in [kiosk/public/config.js](kiosk/public/config.js) when deploying the mobile site. It overrides the [default configuration](kiosk/src/config.js). Scan a route and check both endpoints and floors.
+
+Browser clients can read frontend configuration and static files. Only use data approved for client access. Keep server secrets out of these files.
+
+[Map API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [Positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK playground](https://help.brtmap.com/online-example-threejs/index.html) · [BrightBeacon](https://brtbeacon.cn/)
+
+If you need a project configuration, try the live demo or [request evaluation access](mailto:cloud@brtbeacon.com?subject=BRTMap%20Exhibition%20Demo%20Access).
 
 ## Run locally
 
@@ -66,20 +62,49 @@ npm run dev -- --port 5174
 
 Run `npm run build` in the app directory to generate `dist/` and `npm run preview` to preview the build.
 
-## Related examples
+## Source guide
 
-| Example | What you can learn |
+| Source | What to look for |
 | --- | --- |
-| [Hospital wayfinding](https://github.com/BRTMap/hospital-indoor-navigation) | Filter departments by floor and open a clinic on the map |
-| [Shopping mall navigation and store directory](https://github.com/BRTMap/mall-indoor-map) | Compare booth search with store search and distinguish branches of the same brand by building and floor |
+| [mobile/src/views/home/Index.vue](mobile/src/views/home/Index.vue) | Find mobile shortcuts for booths, halls and amenities. |
+| [mobile/src/modules/search/Index.vue](mobile/src/modules/search/Index.vue) | Trace keyword queries and result selection. |
+| [kiosk/src/views/search/Index.vue](kiosk/src/views/search/Index.vue) | Follow keyword searches, pagination and place selection for dining and services. |
+| [kiosk/src/views/map/components/navi-module/Index.vue](kiosk/src/views/map/components/navi-module/Index.vue) | Review kiosk routing and route-sharing QR generation. |
+
+## Before integration
+
+**What changes when a new event moves in?**
+
+Review exhibitors, booth numbers, halls, floors and map positions. Recheck the routing network if entrances or aisles change, then test a route transfer to a phone.
+
+**Can I try directions off site?**
+
+Yes. Set a mapped place as the start, choose a destination on another floor and run simulated navigation. Routes between floors need connected stairs or lifts in the routing network.
+
+**Can I integrate an existing app?**
+
+Start with the mobile web demo and match your department, booth, store or space IDs to map POIs. See the [positioning guide](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) for WeChat Mini Programs, Alipay Mini Programs and native apps.
+
+[See all industry demos](https://github.com/BRTMap/indoor-map-examples/blob/main/README.en.md#demos)
 
 ## Contact
 
-For indoor mapping, multi-floor routing or on-site positioning, email [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20-%20Indoor%20Mapping%20Inquiry) or scan the QR code below to add us on WeChat. In your friend request, include **BRTMap + project type**, for example, “BRTMap exhibition guide”.
+[cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20Exhibition) · Include the venue type, number of buildings and floors, target devices and whether you need live positioning.
 
-<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Scan to add us on WeChat" width="240" />
+<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="Contact us on WeChat" width="156">
 
-## Partners
+## Usage and licensing
+
+The original sample application code in this repository is licensed under the [Apache License 2.0](LICENSE). You may use, modify and distribute it, including in commercial projects, subject to the license. When redistributing the code, include a copy of the license, mark modified files and retain applicable notices as required by Section 4. See [NOTICE](NOTICE) for attribution.
+
+This license covers only the original sample code. Check the terms for other resources separately.
+
+- The BRTMap mapping, positioning and navigation SDKs, building maps, point of interest (POI) data and online services have separate terms. Use your own authorized API keys and access tokens for deployment.
+- BRTMap and other brand names, trademarks and logos belong to their respective owners. Follow the applicable trademark rules when using them.
+- Assets such as images, videos and fonts, as well as third-party dependencies, are subject to their own licenses.
+
+<details>
+<summary>BrightBeacon partners</summary>
 
 <table>
   <tr>
@@ -190,12 +215,4 @@ For indoor mapping, multi-floor routing or on-site positioning, email [cloud@brt
 
 [Partners on the BRT website](https://brtbeacon.cn/next/about#partners)
 
-## Usage and licensing
-
-The original sample application code in this repository is licensed under the [Apache License 2.0](LICENSE). You may use, modify and distribute it, including in commercial projects, subject to the license. When redistributing the code, include a copy of the license, mark modified files and retain applicable notices as required by Section 4. See [NOTICE](NOTICE) for attribution.
-
-This license covers only the original sample code. Check the terms for other resources separately.
-
-- The BRTMap mapping, positioning and navigation SDKs, building maps, point of interest (POI) data and online services have separate terms. Use your own authorized API keys and access tokens for deployment.
-- BRTMap and other brand names, trademarks and logos belong to their respective owners. Follow the applicable trademark rules when using them.
-- Assets such as images, videos and fonts, as well as third-party dependencies, are subject to their own licenses.
+</details>

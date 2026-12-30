@@ -2,7 +2,11 @@
 
 [简体中文](README.md) · [Exhibition example](../README.en.md) · [Main repository](https://github.com/BRTMap/indoor-map-examples)
 
-Find halls and amenities on a landscape touchscreen. Visitors can scan the route QR code to continue on their phones.
+[Open live demo](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html) · [Set up venue data](../README.en.md#setup)
+
+Find dining or amenities on the touchscreen. Plan a route and scan its QR code to continue on a phone.
+
+Before running locally, configure `public/local-data/` in this app. Set `mobileMapUrl` in [public/config.js](public/config.js) to point to the mobile site.
 
 Run these commands in the current directory with Node.js 22 and npm.
 

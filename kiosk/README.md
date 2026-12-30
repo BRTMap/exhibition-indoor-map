@@ -2,6 +2,12 @@
 
 [English](README.en.md) · [会展示例](../README.md) · [返回主仓库](https://github.com/BRTMap/indoor-map-examples)
 
+[打开在线体验](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html) · [准备授权数据](../README.md#setup)
+
+在触摸屏查餐饮和服务设施，规划路线后扫码带到手机。
+
+本地运行前，请在当前应用下配置 `public/local-data/`。手机站地址由 [public/config.js](public/config.js) 中的 `mobileMapUrl` 指定。
+
 导引屏横屏项目，基于 Vue 3 + Vite + JavaScript 开发。
 
 ## 必要运行环境
@@ -28,7 +34,7 @@
 ## 安装与运行
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 

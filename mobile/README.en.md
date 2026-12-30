@@ -2,7 +2,11 @@
 
 [简体中文](README.md) · [Exhibition example](../README.en.md) · [Main repository](https://github.com/BRTMap/indoor-map-examples)
 
-Search for a booth, hall or amenity, then select it on the map and plan a route.
+[Open live demo](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html) · [Set up venue data](../README.en.md#setup)
+
+Find a booth, hall or entrance. Try 1号馆 (Hall 1) and check the floor.
+
+Before running locally, configure `public/local-data/` in this app.
 
 Run these commands in the current directory with Node.js 22 and npm.
 

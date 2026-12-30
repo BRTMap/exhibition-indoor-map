@@ -1,48 +1,44 @@
-# 会展室内地图、展位查询与展馆导航.智石科技
+# 会展地图与展位查询 · 手机与触摸导引屏
 
-简体中文 · [English](README.en.md)　/　返回主仓库 · [室内地图与导航](https://github.com/BRTMap/indoor-map-examples)　·　[智石科技官网](https://brtbeacon.cn/)
+[English](README.en.md) · [全部在线体验](https://github.com/BRTMap/indoor-map-examples#demos) · [接入说明](#setup) · [项目咨询](mailto:cloud@brtbeacon.com?subject=BRTMap%20Exhibition)
 
-**从会场入口到展位，观众可以用手机，也可以用导引屏。** 这个 Vue 3 展馆导航示例支持在室内地图上查找展厅、展位和公共设施，适合展会、会展中心和大型展馆。
+观众在手机上查展位，或从入口导引屏规划路线，扫码带到手机。这个仓库同时包含移动端和横屏应用。
 
-[智石科技](https://brtbeacon.cn/next/about)提供室内地图、定位与导航服务。相关产品见[智石智慧展馆方案](https://brtbeacon.cn/next/solution/exhibition)。
+**[打开会展导览](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html) · [打开横屏导引屏](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html)** · [智慧展馆方案](https://brtbeacon.cn/next/solution/exhibition)
 
-## 手机端和横屏导引屏各适合什么场景？
+## 试一条路线
 
-观众可以在[手机端](mobile/src/views/home/Index.vue)搜索展位，边走边看路线。在会场入口，[横屏导引屏](kiosk/src/views/home/Index.vue)提供地图、餐饮和服务三个入口。点击餐饮或服务可直接查看对应关键词的搜索结果，再选择地点进入地图。
+手机端试搜「1号馆」或展位编号。在横屏导引屏中打开餐饮或服务设施，选择地点，规划路线后扫描路线二维码，核对手机上的起点与终点。
 
-## 线上体验
-
-<p align="center">
-  <strong>会展导览 · 移动端应用</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile-brtmap.png" width="212" alt="会展手机导览体验二维码"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html</a>
-</p>
+场馆换展时，核对展位编号与位置的映射。入口导引屏使用固定起点，适合没有现场手机定位的访客。
 
 <p align="center">
-  <strong>会展横屏导引屏</strong><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk-brtmap.png" width="212" alt="会展横屏导引屏体验二维码"></a><br>
-  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html">https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html</a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://raw.githubusercontent.com/BRTMap/indoor-map-examples/main/docs/demos/exhibition-mobile.jpg" alt="会展导览" width="205"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-mobile-brtmap.png" alt="会展导览体验二维码" width="156"></a>
+  <a href="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html"><img src="https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/readme/qr/exhibition-indoor-map-kiosk-brtmap.png" alt="会展导引屏体验二维码" width="156"></a>
 </p>
 
-## 源码入口
+从左到右为手机端预览、手机端体验码、横屏体验码。接续路线时，请扫描应用内生成的路线码。
 
-| 源码入口 | 阅读重点 |
-| --- | --- |
-| [mobile/src/views/home/Index.vue](mobile/src/views/home/Index.vue) | 查看手机首页的展位、展厅与设施搜索入口。 |
-| [mobile/src/modules/search/Index.vue](mobile/src/modules/search/Index.vue) | 跟踪关键词查询和搜索结果选择。 |
-| [kiosk/src/views/search/Index.vue](kiosk/src/views/search/Index.vue) | 查看餐饮和服务的关键词搜索、分页与地点选择。 |
-| [kiosk/src/views/map/components/navi-module/Index.vue](kiosk/src/views/map/components/navi-module/Index.vue) | 查看大屏路线展示及同步二维码的生成逻辑。 |
+<a name="setup"></a>
 
-## 所需支持
+## 接入自己的建筑
 
-接入自己的场馆时，登录[智石开放平台](https://open.brtmap.com)，在「建筑与地图 → 建筑管理」获取目标建筑的 `buildingID` 和对应的有效 `token`。
+从[智石开放平台](https://open.brtmap.com)的「建筑与地图 → 建筑管理」核对建筑 ID 和地图访问令牌。
 
-| 开发文档 | 接入说明 |
-| --- | --- |
-| [BRTMap · 室内地图](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) | 加载地图 SDK 的脚本和样式，准备有明确宽高的地图容器，再用 `brtmap.Map` 初始化地图。 |
-| [BRTLoc · 室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) | 手机端使用实时定位时，创建 `brtloc.Location`，监听 `location` 获取位置、`compass` 获取朝向。微信小程序、支付宝小程序和原生 App 的 H5 接入方式见文档。 |
+使用授权数据包时，在每个应用目录的 `public/local-data/` 放入下列文件。它们不随 Git 仓库分发，仅安装依赖或填写建筑 ID 和令牌无法生成这些文件。
 
-展位编号需关联到展厅地图上的具体位置。横屏端使用导引屏的安装楼层和坐标作为固定起点。横屏上的地点及路线二维码会打开会展移动端，并传递目的地和路线起点。更换部署地址时，可在 [横屏配置](kiosk/src/config.js) 中修改 `mobileMapUrl`。
+- `project.json` 提供项目、建筑、应用配置和产品接口地址 `productApiOrigin`。
+- `places.json` 提供地图地点、楼层和分类，地点必须与当前建筑匹配。
+- `responses.json` 提供本地接口响应。产品接口和地图 SDK 仍需网络连接。
+
+手机端和导引屏分别使用 `mobile/public/local-data/` 和 `kiosk/public/local-data/`。设置导引屏安装楼层、坐标及设备 ID，并将展位编号关联到当前展厅 POI。更换手机站时，优先修改 [kiosk/public/config.js](kiosk/public/config.js) 的 `mobileMapUrl`，它会覆盖 [默认配置](kiosk/src/config.js)。部署后用手机扫码核对起点、终点和楼层。
+
+浏览器可以读取前端配置和静态文件。只使用允许公开给终端的数据，勿写入服务端密钥。
+
+[地图 API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [室内定位](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK 交互示例](https://help.brtmap.com/online-example-threejs/index.html) · [智石科技官网](https://brtbeacon.cn/)
+
+还没有项目配置？可以先在线体验，或[申请试用配置](mailto:cloud@brtbeacon.com?subject=BRTMap%20Exhibition%20Demo%20Access)。
 
 ## 本地运行
 
@@ -66,20 +62,49 @@ npm run dev -- --port 5174
 
 在工程目录执行 `npm run build` 生成 `dist/`，运行 `npm run preview` 预览构建结果。
 
-## 相关应用示例
+## 源码入口
 
-| 选择示例 | 适合解决的问题 |
+| 源码入口 | 阅读重点 |
 | --- | --- |
-| [医院科室导航](https://github.com/BRTMap/hospital-indoor-navigation) | 从科室目录筛选楼层并定位到诊区 |
-| [商场导航与品牌导购](https://github.com/BRTMap/mall-indoor-map) | 从展位查找延伸到品牌导购，按楼栋和楼层区分同名门店 |
+| [mobile/src/views/home/Index.vue](mobile/src/views/home/Index.vue) | 查看手机首页的展位、展厅与设施搜索入口。 |
+| [mobile/src/modules/search/Index.vue](mobile/src/modules/search/Index.vue) | 跟踪关键词查询和搜索结果选择。 |
+| [kiosk/src/views/search/Index.vue](kiosk/src/views/search/Index.vue) | 查看餐饮和服务的关键词搜索、分页与地点选择。 |
+| [kiosk/src/views/map/components/navi-module/Index.vue](kiosk/src/views/map/components/navi-module/Index.vue) | 查看大屏路线展示及同步二维码的生成逻辑。 |
 
-## 联系方式
+## 接入前常见问题
 
-如需室内地图制作、跨楼层路网配置或现场定位接入，请邮件联系 [cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20-%20Indoor%20Mapping%20Inquiry)，或用微信扫描下方二维码添加好友。添加时请备注 **BRTMap + 项目类型**，例如「BRTMap 展馆导览」。
+**换展后需要更新哪些数据？**
 
-<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="微信添加好友二维码" width="240" />
+核对展商与展位编号、展厅、楼层及地图点位。临时封闭通道或入口有变化时，同步检查路网并实测一条扫码路线。
 
-## 合作品牌
+**没有现场定位也能体验吗？**
+
+可以。选择地图上已有的地点作起点，选择另一楼层的地点作终点，再启动模拟导航。跨楼层路线需要已连通的楼梯或电梯路网。
+
+**能否接入现有应用？**
+
+可先用 H5 验证选点与路线，再确认业务系统的科室、展位、门店或车位编号与地图 POI 的对应关系。微信小程序、支付宝小程序和原生 App 的定位接入见[定位文档](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html)。
+
+[查看全部行业功能和在线体验](https://github.com/BRTMap/indoor-map-examples#demos)
+
+## 项目咨询
+
+[cloud@brtbeacon.com](mailto:cloud@brtbeacon.com?subject=BRTMap%20Exhibition) · 请说明场馆类型、楼栋和楼层数量、目标终端以及是否需要实时定位。
+
+<img src="https://raw.githubusercontent.com/BRTMap/.github/main/profile/codex-clipboard-8cf5e88d-306d-4590-93f9-7828b750b506.png" alt="添加智石科技微信" width="156">
+
+## 使用与授权
+
+本仓库的原创示例应用源码采用 [Apache License 2.0](LICENSE)。遵守协议即可使用、修改和分发这些代码，包括用于商业项目。再分发时，请按协议第 4 条附上协议副本、标明修改过的文件，并保留适用的声明。署名信息见 [NOTICE](NOTICE)。
+
+开源授权仅涵盖上述源码。使用其他资源时，请分别确认授权范围。
+
+- BRTMap 地图、定位和导航 SDK，以及建筑地图、兴趣点（POI）数据和在线服务，适用各自的授权条款。部署时请使用自己获授权的 API 密钥和访问令牌。
+- BRTMap 和其他品牌的名称、商标及标识归各自权利人所有。使用品牌标识须遵守相应的商标规则。
+- 图片、视频、字体等素材及第三方依赖适用各自的许可条款。
+
+<details>
+<summary>智石科技合作品牌</summary>
 
 <table>
   <tr>
@@ -190,12 +215,4 @@ npm run dev -- --port 5174
 
 [智石科技官网 · 合作品牌](https://brtbeacon.cn/next/about#partners)
 
-## 使用与授权
-
-本仓库的原创示例应用源码采用 [Apache License 2.0](LICENSE)。遵守协议即可使用、修改和分发这些代码，包括用于商业项目。再分发时，请按协议第 4 条附上协议副本、标明修改过的文件，并保留适用的声明。署名信息见 [NOTICE](NOTICE)。
-
-开源授权仅涵盖上述源码。使用其他资源时，请分别确认授权范围。
-
-- BRTMap 地图、定位和导航 SDK，以及建筑地图、兴趣点（POI）数据和在线服务，适用各自的授权条款。部署时请使用自己获授权的 API 密钥和访问令牌。
-- BRTMap 和其他品牌的名称、商标及标识归各自权利人所有。使用品牌标识须遵守相应的商标规则。
-- 图片、视频、字体等素材及第三方依赖适用各自的许可条款。
+</details>
