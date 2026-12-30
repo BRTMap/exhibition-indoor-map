@@ -26,15 +26,7 @@ From left to right, the mobile preview, mobile demo QR and kiosk demo QR. To tra
 
 Verify your building ID and map token in the [BRT Open Platform](https://open.brtmap.com) under 建筑与地图 → 建筑管理.
 
-Place the authorized files below in `public/local-data/` in each app. Git excludes these files. Installing dependencies and entering a building ID and token alone will not create them.
-
-- `project.json` supplies the project, building, app configuration and product API origin (`productApiOrigin`).
-- `places.json` lists POIs, floors and categories for the same building.
-- `responses.json` supplies local API responses. The product API and map SDK still require network access.
-
-Use `mobile/public/local-data/` and `kiosk/public/local-data/` for the two apps. Configure the kiosk floor, coordinates and screen ID. Match booth numbers to hall POIs. Change `mobileMapUrl` in [kiosk/public/config.js](kiosk/public/config.js) when deploying the mobile site. It overrides the [default configuration](kiosk/src/config.js). Scan a route and check both endpoints and floors.
-
-Browser clients can read frontend configuration and static files. Only use data approved for client access. Keep server secrets out of these files.
+Configure the kiosk floor, coordinates and screen ID. Match booth numbers to hall POIs. Change `mobileMapUrl` in [kiosk/public/config.js](kiosk/public/config.js) when deploying the mobile site. It overrides the [default configuration](kiosk/src/config.js). Scan a route and check both endpoints and floors.
 
 [Map API](https://help.brtmap.com/docs/js/brtmap/BRTMAP.html) · [Positioning](https://help.brtmap.com/docs/js/brtloc/BRTLOC.html) · [SDK playground](https://help.brtmap.com/online-example-threejs/index.html) · [BrightBeacon](https://brtbeacon.cn/)
 
