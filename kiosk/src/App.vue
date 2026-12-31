@@ -15,9 +15,11 @@
     <GlobalIdleStandby v-if="ready && !isExceptionRoute" />
     <GlobalFeedback />
   </div>
+  <ProjectConsultation />
 </template>
 
 <script setup>
+import ProjectConsultation from '@/components/project-consultation/Index.vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { storeToRefs } from 'pinia';
