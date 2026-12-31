@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [Exhibition example](../README.en.md) · [Main repository](https://github.com/BRTMap/indoor-map-examples)
 
-[Open live demo](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html) · [Set up venue data](../README.en.md#setup)
+[Open live demo](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html) · [Set up venue data](../README.en.md#setup) · [Kiosk API notes](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/exhibition-indoor-map/kiosk/docs/api.md)
 
 Find dining or amenities on the touchscreen. Plan a route and scan its QR code to continue on a phone.
 
