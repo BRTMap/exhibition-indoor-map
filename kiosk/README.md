@@ -1,10 +1,10 @@
-# 会展横屏导引屏
-
-[English](README.en.md) · [会展示例](../README.md) · [返回主仓库](https://github.com/BRTMap/indoor-map-examples)
-
-[打开在线体验](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html) · [准备授权数据](../README.md#setup) · [导引屏接口说明](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/exhibition-indoor-map/kiosk/docs/api.md)
+# 会展横屏导引屏 · BRTMap
 
 在触摸屏查餐饮和服务设施，规划路线后扫码带到手机。
+
+**[在线体验](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/kiosk/index.html)** · **[微信咨询展会导览](../README.md#联系方式)** · [English](README.en.md)
+
+[智石科技](https://brtbeacon.cn/next/about) · [会展示例](../README.md) · [返回主仓库](https://github.com/BRTMap/indoor-map-examples) · [准备授权数据](../README.md#setup) · [导引屏接口说明](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/assets/exhibition-indoor-map/kiosk/docs/api.md)
 
 本地运行前，请在当前应用下配置 `public/local-data/`。手机站地址由 [public/config.js](public/config.js) 中的 `mobileMapUrl` 指定。
 

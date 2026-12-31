@@ -1,10 +1,10 @@
-# Mobile exhibition guide
-
-[简体中文](README.md) · [Exhibition example](../README.en.md) · [Main repository](https://github.com/BRTMap/indoor-map-examples)
-
-[Open live demo](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html) · [Set up venue data](../README.en.md#setup)
+# Mobile exhibition guide · BRTMap
 
 Find a booth, hall or entrance. Try 1号馆 (Hall 1) and check the floor.
+
+**[Try the demo](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html)** · **[Discuss exhibition maps on WeChat](../README.en.md#contact)** · [简体中文](README.md)
+
+[BrightBeacon](https://brtbeacon.cn/next/about) · [Exhibition example](../README.en.md) · [Main repository](https://github.com/BRTMap/indoor-map-examples) · [Set up venue data](../README.en.md#setup)
 
 Before running locally, configure `public/local-data/` in this app.
 

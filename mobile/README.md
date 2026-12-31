@@ -1,10 +1,10 @@
-# 会展手机端导览
-
-[English](README.en.md) · [会展示例](../README.md) · [返回主仓库](https://github.com/BRTMap/indoor-map-examples)
-
-[打开在线体验](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html) · [准备授权数据](../README.md#setup)
+# 会展手机端导览 · BRTMap
 
 搜索展位、展厅或出入口，试搜「1号馆」并查看所在楼层。
+
+**[在线体验](https://brtmap.com/workspace/users/jianhaoyu-ai/BRTMap/exhibition-indoor-map/mobile/index.html)** · **[微信咨询展会导览](../README.md#联系方式)** · [English](README.en.md)
+
+[智石科技](https://brtbeacon.cn/next/about) · [会展示例](../README.md) · [返回主仓库](https://github.com/BRTMap/indoor-map-examples) · [准备授权数据](../README.md#setup)
 
 本地运行前，请在当前应用下配置 `public/local-data/`。
 
